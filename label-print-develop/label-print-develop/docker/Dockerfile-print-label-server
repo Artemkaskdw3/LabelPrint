@@ -1,0 +1,19 @@
+FROM olbat/cupsd
+
+LABEL maintainer="Alex Abaev <aabaev@leadteam.pro>"
+
+ARG USER_PWD
+
+RUN apt update && apt upgrade -y
+
+#RUN echo $USER_PWD > /tmp/user_pwd.tmp && echo "print:$(cat /tmp/user_pwd.tmp)" | chpasswd && rm /tmp/user_pwd.tmp
+COPY docker/set_password.sh /tmp/
+RUN chmod +x /tmp/set_password.sh
+RUN /tmp/set_password.sh
+RUN rm /tmp/set_password.sh
+
+# atoll driver
+RUN mkdir -p /usr/share/cups/model/HPRT/
+COPY ./conf/atoll/ppd /usr/share/cups/model/HPRT/
+COPY ./conf/atoll/raster-zpl /usr/lib/cups/filter/raster-zpl
+RUN chmod 755 /usr/lib/cups/filter/raster-zpl

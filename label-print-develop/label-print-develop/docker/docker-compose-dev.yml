@@ -1,0 +1,30 @@
+services:
+  label-print-dev:
+    container_name: label-print-dev
+    image: registry.7flowers.ru/1c/label-print/label-print:latest
+    restart: always
+    network_mode: host
+    volumes:
+      - /home/deploy/label-print:/var/www/html
+    expose:
+      - "9090"
+    env_file:
+      - ../.env
+    environment:
+      APP_ENV: 'DEV'
+      RUN_SCRIPTS: 1
+      PHP_ERRORS_STDERR: 1
+      OPcache: 1
+      HOST_SERVER: devtest2
+
+#  label-print-server-dev:
+#    container_name: label-print-server-dev
+#    image: registry.7flowers.ru/1c/label-print/label-print-server:latest
+#    restart: always
+#    network_mode: host
+#    volumes:
+#      - /srv/label-print-server/cups:/etc/cups/
+#      - /var/run/dbus:/var/run/dbus
+#    expose:
+#      - "631"
+
